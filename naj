@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Pretty Princess Naj 💖</title>
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(-45deg, #ffd6e8, #ffc2d1, #ffe5ec, #ffb3c6);
+    background-size: 400% 400%;
+    animation: gradientBG 12s ease infinite;
+    font-family: 'Comic Sans MS', cursive, sans-serif;
+    text-align: center;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+@keyframes gradientBG {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+}
+
+h1 {
+    margin-top: 80px;
+    font-size: 50px;
+    color: #ff4d88;
+    text-shadow: 0 0 5px #fff, 0 0 10px #ff4d88, 0 0 20px #ff4d88, 0 0 30px #ff80ab, 0 0 40px #ff80ab;
+    animation: floatTitle 3s ease-in-out infinite;
+    position: relative;
+}
+
+@keyframes floatTitle {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+
+.subtitle {
+    font-size: 22px;
+    color: #d63384;
+    margin-top: -10px;
+}
+
+button {
+    padding: 12px 30px;
+    font-size: 20px;
+    background-color: #ff80ab;
+    border: none;
+    border-radius: 50px;
+    color: white;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: 0.3s;
+    box-shadow: 0 0 15px #ff4d88, 0 0 25px #ff80ab;
+    font-weight: bold;
+    position: relative;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); box-shadow: 0 0 15px #ff4d88, 0 0 25px #ff80ab; }
+    50% { transform: scale(1.1); box-shadow: 0 0 25px #ff4d88, 0 0 35px #ff80ab; }
+    100% { transform: scale(1); box-shadow: 0 0 15px #ff4d88, 0 0 25px #ff80ab; }
+}
+
+.popup {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: rgba(255,192,203,0.97);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    z-index: 10;
+    overflow: hidden;
+}
+
+#loveMessage {
+    font-size: 22px;
+    color: #d63384;
+    margin-top: 20px;
+    min-height: 140px;
+    padding: 20px;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.5;
+}
+
+.heart, .flower, .popupWord {
+    position: absolute;
+    font-size: 20px;
+    animation: floatUp 5s linear infinite;
+    pointer-events: none;
+}
+
+.popupWord {
+    font-weight: bold;
+    font-size: 24px;
+    animation: floatUp 6s linear infinite;
+    text-shadow: 0 0 10px #fff, 0 0 15px #ff80ab, 0 0 20px #ff4d88;
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(-900px) rotate(360deg); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="popup" id="popup">
+    <h2 style="font-size:32px; color:#ff4d88; text-shadow:0 0 10px #fff,0 0 20px #ff80ab;">Kindly open this, my pretty Naj, with love and care 💖🌸</h2>
+    <p style="font-size:20px; color:#d63384; margin-top:10px;">🌷🌹💐🌸 Hearts, flowers, and sweetness await! 🌸💖🌷</p>
+    <button id="openButton" onclick="startSurprise()">Open 💖</button>
+</div>
+
+<h1>
+    Pretty Princess Naj
+</h1>
+
+<div id="loveMessage"></div>
+
+<div class="counter">
+    Days you've been special to me: 143 💖
+</div>
+
+<audio id="bgMusic" loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const message = "Hello Naj!! My pretty sweet princess 💖🌸🌷🌹🌺 You make my days brighter, softer, and more tolerable each time I’m with you. I couldn’t be happier! You are the prettiest and kindest soul 🌸🌼🌹🌷 I truly admire you and cherish every moment with you. You deserve the sweetest, softest, and most gentle love always 💖🌸🌹🌷🌼";
+
+let i = 0;
+function typeWriter() {
+    if (i < message.length) {
+        document.getElementById("loveMessage").innerHTML += message.charAt(i);
+        i++;
+        setTimeout(typeWriter, 40);
+    }
+}
+
+function startSurprise() {
+    document.getElementById("popup").style.display = "none";
+    document.getElementById("bgMusic").play();
+    typeWriter();
+    startFloating();
+    startMouseFlowers();
+    startAbundantFloating();
+    startPopupWords();
+}
+
+// tiny hearts & flowers floating from button
+function startButtonHearts() {
+    const btn = document.getElementById("openButton");
+    setInterval(() => {
+        let bElem = document.createElement("div");
+        bElem.className = "flower";
+        const items = ["💖","🌸","🌷","🌹","🌺","🌼","💐"];
+        bElem.innerHTML = items[Math.floor(Math.random()*items.length)];
+        const rect = btn.getBoundingClientRect();
+        bElem.style.left = rect.left + rect.width/2 + (Math.random()*40-20) + "px";
+        bElem.style.top = rect.top + "px";
+        bElem.style.fontSize = (15 + Math.random()*15) + "px";
+        document.body.appendChild(bElem);
+        setTimeout(()=>{bElem.remove();},2000);
+    }, 200);
+}
+
+function startFloating() {
+    setInterval(() => {
+        let element = document.createElement("div");
+        element.className = Math.random() > 0.5 ? "heart" : "flower";
+        element.innerHTML = Math.random() > 0.5 ? "💖" : ["🌸","🌷","🌹","💐","🌺"][Math.floor(Math.random()*5)];
+        element.style.left = Math.random() * window.innerWidth + "px";
+        element.style.top = window.innerHeight + "px";
+        document.body.appendChild(element);
+        setTimeout(() => { element.remove(); }, 5000);
+    }, 300);
+}
+
+function startMouseFlowers() {
+    document.addEventListener("mousemove", function(e) {
+        for(let j=0;j<3;j++){
+            let flower = document.createElement("div");
+            flower.className = "flower";
+            const flowers = ["🌸","🌷","🌹","💖","🌺","🌼","💐"];
+            flower.innerHTML = flowers[Math.floor(Math.random()*flowers.length)];
+            flower.style.left = (e.clientX + (Math.random()*30-15)) + "px";
+            flower.style.top = (e.clientY + (Math.random()*30-15)) + "px";
+            flower.style.fontSize = (15 + Math.random()*20) + "px";
+            document.body.appendChild(flower);
+            setTimeout(() => { flower.remove(); }, 2000);
+        }
+    });
+}
+
+function startAbundantFloating(){
+    setInterval(() => {
+        for(let k=0;k<3;k++){
+            let elem = document.createElement("div");
+            elem.className = "flower";
+            const items = ["🌸","🌷","🌹","💖","🌺","🌼","💐"];
+            elem.innerHTML = items[Math.floor(Math.random()*items.length)];
+            elem.style.left = Math.random() * window.innerWidth + "px";
+            elem.style.top = window.innerHeight + "px";
+            elem.style.fontSize = (15 + Math.random()*15) + "px";
+            document.body.appendChild(elem);
+            setTimeout(() => { elem.remove(); }, 5000);
+        }
+    }, 400);
+}
+
+function startPopupWords() {
+    const words = ["LOVE","RADIATE","BLOOM","JOY","SWEET","HAPPINESS","🌸","🌹","💖"];
+    const colors = ["#ff4d88","#ff80ab","#ffb3c6","#ffd6e8","#ffc2d1","#d63384"];
+    setInterval(() => {
+        let word = document.createElement("div");
+        word.className = "popupWord";
+        word.innerHTML = words[Math.floor(Math.random()*words.length)];
+        word.style.left = Math.random()*window.innerWidth + "px";
+        word.style.top = Math.random()*window.innerHeight + "px";
+        word.style.fontSize = (20 + Math.random()*25) + "px";
+        word.style.color = colors[Math.floor(Math.random()*colors.length)];
+        word.style.transform = `rotate(${Math.random()*360}deg)`;
+        document.body.appendChild(word);
+        setTimeout(() => { word.remove(); }, 4000);
+    }, 200);
+}
+
+// start button hearts immediately
+startButtonHearts();
+</script>
+
+</body>
+</html>
